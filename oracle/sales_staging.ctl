@@ -1,6 +1,6 @@
 OPTIONS (SKIP=1)
 LOAD DATA
-INFILE 'sales_clean.csv'
+INFILE 'data/clean/sales_clean.csv'
 INTO TABLE stg_sales
 APPEND
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
@@ -13,6 +13,6 @@ TRAILING NULLCOLS
  sales_amount DECIMAL EXTERNAL, profit DECIMAL EXTERNAL, shipping_cost DECIMAL EXTERNAL,
  payment_method CHAR(50), customer_satisfaction DECIMAL EXTERNAL, return_flag CHAR(1),
  order_status CHAR(30), days_to_ship DECIMAL EXTERNAL, product_id CHAR(300),
- date_key INTEGER EXTERNAL, year INTEGER EXTERNAL, month_num INTEGER EXTERNAL,
+ date_key INTEGER EXTERNAL, year_num INTEGER EXTERNAL, month_num INTEGER EXTERNAL,
  month_name CHAR(15), profit_margin DECIMAL EXTERNAL
 )
