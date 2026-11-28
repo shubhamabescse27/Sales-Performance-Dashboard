@@ -1,46 +1,54 @@
 # Sales Performance Dashboard – Project Report
 
 ## 1. Abstract
-This project demonstrates an end-to-end sales analytics workflow. A reproducible synthetic dataset is generated, cleaned, loaded into a relational star schema, analysed with SQL and Python, and presented through an interactive Streamlit dashboard.
+This project implements a retail sales analytics workflow using the Kaggle Retail Sales Dataset: pandas-based data cleaning, an Oracle SQL star schema, analytical SQL queries and a Power BI dashboard specification.
 
 ## 2. Problem Statement
-Raw sales records are difficult to interpret without consistent cleaning, aggregation and visualization. The project organizes sales data and provides summary metrics and interactive views to support basic business analysis.
+Retail transaction exports contain missing values, duplicate order IDs, mixed date formats and invalid quantity values. The project prepares a consistent order-level dataset and makes monthly, product and regional sales performance measurable.
 
 ## 3. Objectives
-- Generate and clean structured sales data.
-- Design a SQLite star schema with one fact table and two dimension tables.
-- Calculate revenue, profit, order count and average order value.
-- Visualize monthly, regional and category-level performance.
-- Provide filters and downloadable data in a Streamlit dashboard.
+- Clean and validate source retail transactions with Python/pandas.
+- Model Date, Product, Region and Customer dimensions around a Fact Sales table in Oracle.
+- Calculate sales, profit, orders, units, margin and return metrics.
+- Identify the Top 10 products and monthly sales trend.
+- Build a Power BI report with at least five KPIs, three slicers and drill-down.
+- Reconcile CSV, Oracle and Power BI sales totals within 0.1%.
 
 ## 4. Tools and Technologies
-Python, Pandas, NumPy, SQLite, SQL, Matplotlib, Streamlit, Git and GitHub.
+Python, pandas, Oracle SQL, SQL*Loader, Power BI Desktop, DAX, Matplotlib, pytest and GitHub Actions.
 
-## 5. Methodology
-1. Generate 1,200 synthetic sales records with a fixed random seed.
-2. Introduce a few controlled data-quality issues.
-3. Remove duplicate IDs, missing required fields and invalid quantities/discounts.
-4. Load data into `fact_sales`, `dim_region` and `dim_category`.
-5. Run KPI and aggregation queries.
-6. Export four charts and display interactive charts in Streamlit.
-7. Execute automated tests.
+## 5. Data Source and Cleaning
+The source is the Kaggle Retail Sales Dataset (4,310 rows and 21 columns), described by its public mirror as synthetic practice data. It is not real HCL/company data. The source CSV is downloaded separately because redistribution terms are not confirmed.
+
+Cleaning rules:
+- Remove fully empty rows, missing order IDs and duplicate order IDs (keep first).
+- Parse mixed date formats and exclude invalid dates rather than fabricating replacements.
+- Remove non-positive quantities and the quantity sentinel 999.
+- Require positive sales_amount and positive unit_price where present.
+- Preserve negative profit as a valid loss.
+- Retain source sales_amount and profit without recalculating.
+- Keep customer_satisfaction nulls; they are outside the selected sales KPIs.
+
+The Python pipeline writes a data-quality JSON report, cleaned CSV, insight summary and charts. See DATA_SOURCE_AND_DICTIONARY.md.
 
 ## 6. Database Design
-- `fact_sales`: order-level measures and foreign keys.
-- `dim_region`: unique region identifiers and names.
-- `dim_category`: unique category identifiers and names.
+Oracle star schema:
+- DIM_DATE: calendar attributes.
+- DIM_PRODUCT: product and category.
+- DIM_REGION: region.
+- DIM_CUSTOMER: customer descriptors.
+- FACT_SALES: one cleaned order per row, measures and dimension foreign keys.
+
+DDL, staging table, SQL*Loader control file, load statements and analysis queries are under `oracle/`.
 
 ## 7. Key Performance Indicators
-- Total Revenue = sum of sales revenue.
-- Total Profit = sum of revenue minus cost.
-- Total Orders = distinct order count.
-- Average Order Value = total revenue divided by distinct orders.
+Total Sales, Total Profit, Total Orders, Units Sold, Profit Margin %, Average Order Value and Return Rate %. Definitions are in KPI_DEFINITIONS.md.
 
-## 8. Visualizations
-The project exports monthly revenue, revenue by region, revenue by category and profit by category charts.
+## 8. Power BI Report Specification
+The required report contains five KPI cards, monthly sales line chart, regional sales chart, Top 10 products chart, category visual, at least three slicers and drill-down hierarchies. DAX measures and dimension-table definitions are in `powerbi/`.
 
-## 9. Limitations
-The dataset is synthetic, not collected from a real organization. The generated values are suitable for demonstrating a workflow but should not be presented as real business findings.
+## 9. Validation and Current Limitations
+The Python tests are automated through GitHub Actions. Oracle SQL has not yet been executed against an Oracle instance, and the final Power BI PBIX has not yet been saved from Power BI Desktop. CSV/Oracle/Power BI reconciliation must remain pending until those two systems are refreshed and measured. Do not claim the <=0.1% criterion has passed until the reconciliation table contains actual values.
 
 ## 10. Conclusion
-The project combines data preparation, SQL modeling, analysis, visualization and reporting in a repeatable workflow. Future improvements could include real business data, additional dimensions, role-based access and deployment.
+The repository provides the reproducible Python pipeline, Oracle schema/load/analysis assets, Power BI model and measure definitions, and documentation required to complete the dashboard. The final PBIX, Oracle execution evidence and measured cross-system reconciliation are the remaining submission steps.
