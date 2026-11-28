@@ -40,7 +40,7 @@ The dashboard opens in your browser (usually at `http://localhost:8501`).
 Sales-Performance-Dashboard/
 ├── app/                 # Streamlit dashboard
 ├── data/                # Generated CSV files and SQLite database (not committed)
-├── docs/                # Project report
+├── docs/                # Project report and validation checklist
 ├── reports/             # Exported charts and KPI JSON (generated locally)
 ├── sql/                 # Star schema and business queries
 ├── src/                 # Data pipeline scripts
@@ -58,5 +58,8 @@ The dataset is synthetic and generated locally with a fixed random seed. It does
 - Which product categories contribute most to revenue?
 - What are total orders, revenue, profit and average order value?
 
+## Validation and submission
+See [the validation and submission checklist](docs/VALIDATION_AND_SUBMISSION_CHECKLIST.md) for the verified pipeline results and remaining checks. The checklist distinguishes completed technical steps from items that still need manual verification.
+
 ## Repository
-This project is maintained in the GitHub repository `shubhamabescse27/Sales-Performance-Dashboard`.
+This project is maintained in the GitHub repository [shubhamabescse27/Sales-Performance-Dashboard](https://github.com/shubhamabescse27/Sales-Performance-Dashboard).
