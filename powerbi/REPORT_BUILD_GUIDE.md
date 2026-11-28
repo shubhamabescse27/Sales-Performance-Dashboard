@@ -1,24 +1,28 @@
 # Power BI report build guide
 
-The project brief requires a genuine Power BI PBIX. This guide and DAX file are report specifications, not a PBIX file.
+Import `data/clean/sales_clean.csv` into Power BI Desktop as **Fact Sales**. Alternatively, connect to the Oracle star schema.
 
-## Model
-1. Import the cleaned CSV using Power BI Desktop.
-2. Create dimension tables for Date, Product, Region and Customer; keep matching keys in Fact Sales.
-3. Create one-to-many, single-direction relationships from each dimension to Fact Sales.
-4. Mark Dim Date as the date table using full_date.
-5. Add measures from DAX_Measures.dax.
+## Model relationships
+- Dim Date[date_key] 1 → * Fact Sales[date_key]
+- Dim Product[product_id] 1 → * Fact Sales[product_id]
+- Dim Region[region_name] 1 → * Fact Sales[region]
+- Dim Customer[customer_id] 1 → * Fact Sales[customer_id]
+Use single-direction filtering from dimensions to Fact Sales. Mark Dim Date[full_date] as the date table.
 
-## Required report visuals
-- Five KPI cards: Total Sales, Total Profit, Total Orders, Units Sold, Profit Margin.
-- Monthly trend line chart: month/year and Total Sales.
-- Regional performance bar chart: Region and Total Sales.
-- Top 10 products bar chart: Product Name and Total Sales, visual filter Top N = 10.
-- Category performance chart.
-- At least three slicers: Year/Month, Region and Category; optional Segment.
-- Drill-down: Year > Quarter > Month and Category > Product.
+## Required report page
+1. Five KPI cards: Total Sales, Total Profit, Total Orders, Units Sold, Profit Margin %.
+2. Monthly Sales line chart (Year → Month hierarchy).
+3. Regional Sales bar chart.
+4. Top 10 Products bar chart (Top N = 10 by Total Sales).
+5. Sales by Product Category visual.
+6. At least three slicers: Year/Month, Region, Product Category.
+7. Drill-down: Year → Quarter → Month and Category → Product Name.
 
-## Validation
-Compare CSV sales total with Oracle SUM(sales_amount) and Power BI Total Sales. Variance percentage = ABS(system total - CSV total) / CSV total * 100; required <= 0.1%. Check row counts, Top 10 products and monthly totals.
+Optional: Return Rate % card, payment method and order status slicers, region drill-through page.
 
-Save the completed report from Power BI Desktop as powerbi/Sales_Performance_Dashboard.pbix and commit it. Do not rename another file type to PBIX.
+## Reconciliation
+Compare cleaned CSV `sales_amount` sum, Oracle `SUM(fact_sales.sales_amount)`, and Power BI [Total Sales]. Variance % = ABS(tool total - CSV total) / CSV total × 100. Required maximum variance: 0.1%. Compare row counts, Top 10 products and monthly totals too.
+
+Save the completed report from Power BI Desktop as `powerbi/Sales_Performance_Dashboard.pbix`.
+
+**This guide and DAX file are not a PBIX.** A genuine PBIX must be saved from Power BI Desktop after creating the model and visuals.
