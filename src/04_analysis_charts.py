@@ -12,7 +12,9 @@ def main():
     regional=df.groupby("region").sales_amount.sum().sort_values(ascending=False)
     top10=df.groupby("product_name").sales_amount.sum().nlargest(10).sort_values()
     for series,title,name,kind in [(monthly,"Monthly Sales Trend","monthly_sales.png","line"),(regional,"Sales by Region","regional_sales.png","bar"),(top10,"Top 10 Products by Sales","top10_products.png","bar")]:
-        ax=series.plot(kind=kind,figsize=(11,5),marker="o" if kind=="line" else None)
+        kwargs={"kind":kind,"figsize":(11,5)}
+        if kind=="line": kwargs["marker"]="o"
+        ax=series.plot(**kwargs)
         ax.set_title(title); ax.set_ylabel("Sales amount"); ax.set_xlabel("")
         plt.xticks(rotation=35,ha="right"); plt.tight_layout(); plt.savefig(OUT/name,dpi=160); plt.close()
     result={"total_sales":round(float(df.sales_amount.sum()),2),"total_profit":round(float(df.profit.sum()),2),
