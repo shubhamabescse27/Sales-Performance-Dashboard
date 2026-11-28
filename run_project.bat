@@ -38,28 +38,33 @@ if not exist "data\raw\retail_sales_dataset.csv" (
 )
 
 echo.
-echo [1/4] Checking source dataset...
+echo [1/5] Checking source dataset...
 python src\01_generate_data.py
 if errorlevel 1 goto :error
 
 echo.
-echo [2/4] Cleaning data...
+echo [2/5] Cleaning data...
 python src\02_clean_data.py
 if errorlevel 1 goto :error
 
 echo.
-echo [3/4] Creating analysis charts and insights...
+echo [3/5] Creating analysis charts and insights...
 python src\04_analysis_charts.py
 if errorlevel 1 goto :error
 
 echo.
-echo [4/4] Running automated tests...
+echo [4/5] Validating CSV outputs and exporting comparison tables...
+python src\05_validate_outputs.py
+if errorlevel 1 goto :error
+
+echo.
+echo [5/5] Running automated tests...
 python -m pytest -q
 if errorlevel 1 goto :error
 
 echo.
 echo SUCCESS. Check data\clean and reports\ for outputs.
-echo Power BI files and Oracle scripts are in powerbi\ and oracle\.
+echo Oracle SQL files are in oracle\ and Power BI assets are in powerbi\.
 pause
 exit /b 0
 
