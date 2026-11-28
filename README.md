@@ -1,15 +1,15 @@
 # Sales Performance Dashboard
 
-A reproducible end-to-end data analytics project using Python, Pandas, SQLite, Matplotlib and Streamlit.
+A retail sales analytics project aligned to the HCL brief: Python/pandas data cleaning, Oracle SQL star schema and analysis, and a Power BI dashboard specification.
 
 ## Project workflow
 1. Generate a deterministic synthetic sales dataset.
 2. Clean and validate the raw data.
-3. Load cleaned data into SQLite using a star schema (one fact table and two dimension tables).
+3. Load cleaned data into Oracle using the star schema scripts in oracle/.
 4. Run business SQL queries and calculate KPIs.
-5. Export four charts as PNG files.
-6. Explore the results in an interactive Streamlit dashboard.
-7. Run data-quality tests and a dashboard smoke test through GitHub Actions.
+5. Build the Power BI report using the DAX measures and report guide in powerbi/.
+6. Reconcile CSV, Oracle and Power BI row counts and sales totals (<= 0.1% variance).
+7. Run the Python data-quality tests.
 
 ## Requirements
 - Python 3.10+
@@ -58,6 +58,17 @@ The dataset is synthetic and generated locally with a fixed random seed. It does
 - Which regions generate the most revenue?
 - Which product categories contribute most to revenue?
 - What are total orders, revenue, profit and average order value?
+
+## HCL brief deliverables
+- [KPI definitions and problem statement](docs/KPI_DEFINITIONS.md)
+- [Star schema](docs/STAR_SCHEMA.md)
+- [Oracle DDL and analysis](oracle/)
+- [Power BI DAX measures](powerbi/DAX_Measures.dax)
+- [Power BI report build guide](powerbi/REPORT_BUILD_GUIDE.md)
+- [Power BI handoff checklist](docs/POWER_BI_HANDOFF.md)
+- [Data reconciliation template](docs/DATA_RECONCILIATION_TEMPLATE.md)
+
+**Submission status:** the repository includes Oracle SQL and Power BI build assets, but the actual PBIX and a measured CSV/Oracle/Power BI reconciliation are still outstanding. The current generated data is synthetic demo data, not the Kaggle source dataset.
 
 ## Submission documents
 - [Project Synopsis](docs/Synopsis.md)
