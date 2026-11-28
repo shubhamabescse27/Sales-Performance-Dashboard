@@ -13,7 +13,7 @@ def test_deduplicates_and_removes_quantity_sentinel():
     assert report["source_rows"]==4 and report["clean_rows"]==1
 def test_negative_profit_is_preserved():
     clean,_=clean_sales(sample())
-    assert clean.iloc[0].profit==-2 and bool(clean.iloc[0].return_flag)
+    assert clean.iloc[0].profit==-2 and clean.iloc[0].return_flag == "Y"
 def test_required_columns_are_enforced():
     try: clean_sales(sample().drop(columns=["product_name"]))
     except ValueError as exc: assert "product_name" in str(exc)
