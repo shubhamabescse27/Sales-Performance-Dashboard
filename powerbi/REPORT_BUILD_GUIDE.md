@@ -13,7 +13,7 @@ Use the calculated table definitions in [Dimension_Tables.dax](Dimension_Tables.
 1. Five KPI cards: Total Sales, Total Profit, Total Orders, Units Sold, Profit Margin %.
 2. Monthly Sales line chart (Year → Month hierarchy).
 3. Regional Sales bar chart.
-4. Top 10 Products bar chart (Top N = 10 by Total Sales).
+4. Top 10 Products bar chart using Dim Product[product_label] (Top N = 10 by Total Sales).
 5. Sales by Product Category visual.
 6. At least three slicers: Year/Month, Region, Product Category.
 7. Drill-down: Year → Quarter → Month and Category → Product Name.
