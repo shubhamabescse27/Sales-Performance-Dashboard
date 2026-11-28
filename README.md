@@ -9,7 +9,7 @@ A reproducible end-to-end data analytics project using Python, Pandas, SQLite, M
 4. Run business SQL queries and calculate KPIs.
 5. Export four charts as PNG files.
 6. Explore the results in an interactive Streamlit dashboard.
-7. Run data-quality and pipeline tests.
+7. Run data-quality tests and a dashboard smoke test through GitHub Actions.
 
 ## Requirements
 - Python 3.10+
@@ -40,11 +40,12 @@ The dashboard opens in your browser (usually at `http://localhost:8501`).
 Sales-Performance-Dashboard/
 ├── app/                 # Streamlit dashboard
 ├── data/                # Generated CSV files and SQLite database (not committed)
-├── docs/                # Project report and validation checklist
+├── docs/                # Synopsis, project report and validation checklist
 ├── reports/             # Exported charts and KPI JSON (generated locally)
 ├── sql/                 # Star schema and business queries
 ├── src/                 # Data pipeline scripts
 ├── tests/               # Automated tests
+├── .github/workflows/   # Automated CI checks
 ├── requirements.txt
 └── README.md
 ```
@@ -58,8 +59,13 @@ The dataset is synthetic and generated locally with a fixed random seed. It does
 - Which product categories contribute most to revenue?
 - What are total orders, revenue, profit and average order value?
 
-## Validation and submission
-See [the validation and submission checklist](docs/VALIDATION_AND_SUBMISSION_CHECKLIST.md) for the verified pipeline results and remaining checks. The checklist distinguishes completed technical steps from items that still need manual verification.
+## Submission documents
+- [Project Synopsis](docs/Synopsis.md)
+- [Project Report](docs/Project_Report.md)
+- [Validation and Submission Checklist](docs/VALIDATION_AND_SUBMISSION_CHECKLIST.md)
+
+## Automated checks
+GitHub Actions generates the dataset, runs the pipeline, executes the tests, and smoke-tests the Streamlit HTTP endpoint on each push and pull request. See the [Actions runs](../../actions).
 
 ## Repository
-This project is maintained in the GitHub repository [shubhamabescse27/Sales-Performance-Dashboard](https://github.com/shubhamabescse27/Sales-Performance-Dashboard).
+This project is maintained in [shubhamabescse27/Sales-Performance-Dashboard](https://github.com/shubhamabescse27/Sales-Performance-Dashboard).
