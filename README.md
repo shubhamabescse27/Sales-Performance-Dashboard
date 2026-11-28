@@ -1,82 +1,77 @@
 # Sales Performance Dashboard
 
-A retail sales analytics project aligned to the HCL brief: Python/pandas data cleaning, Oracle SQL star schema and analysis, and a Power BI dashboard specification.
+An end-to-end retail analytics project built to match **Project No. 1** in the supplied project brief: Python/pandas data cleaning, Oracle SQL star schema and analysis, and a Power BI report.
 
-## Project workflow
-1. Generate a deterministic synthetic sales dataset.
-2. Clean and validate the raw data.
-3. Load cleaned data into Oracle using the star schema scripts in oracle/.
-4. Run business SQL queries and calculate KPIs.
-5. Build the Power BI report using the DAX measures and report guide in powerbi/.
-6. Reconcile CSV, Oracle and Power BI row counts and sales totals (<= 0.1% variance).
-7. Run the Python data-quality tests.
+## Data source
+The project uses the Kaggle Retail Sales Dataset (4,310 source rows, 21 columns), mirrored at [Nabamit/Retail_sales_Dataset_kaggle](https://github.com/Nabamit/Retail_sales_Dataset_kaggle). The source describes the data as synthetic practice data; it is not real HCL/company data. See [data source and cleaning decisions](docs/DATA_SOURCE_AND_DICTIONARY.md).
 
-## Requirements
-- Python 3.10+
-- pip
+## Run the Python pipeline
+Requirements: Python 3.10+.
 
-## Setup (Windows PowerShell / VS Code terminal)
 ```bash
 python -m venv .venv
-.venv\\Scripts\\activate
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-```
-
-## Run the complete pipeline
-Run commands from the project root:
-```bash
 python src/01_generate_data.py
 python src/02_clean_data.py
-python src/03_load_sql.py
 python src/04_analysis_charts.py
 python -m pytest -q
-streamlit run app/streamlit_app.py
 ```
 
-The dashboard opens in your browser (usually at `http://localhost:8501`).
+Outputs:
+- `data/clean/sales_clean.csv`
+- `reports/data_quality_report.json`
+- `reports/insights_summary.json`
+- `reports/charts/monthly_sales.png`
+- `reports/charts/regional_sales.png`
+- `reports/charts/top10_products.png`
+
+## Cleaning rules
+- Remove empty rows and duplicate/missing order IDs (keep first occurrence).
+- Parse mixed date formats; do not invent dates for invalid values.
+- Remove non-positive quantities and the source sentinel quantity 999.
+- Keep negative profit values because they represent valid losses.
+- Use source `sales_amount` and `profit`; do not recalculate them.
+- Preserve null customer satisfaction; it is not used as a sales KPI.
+
+All row removals and totals are recorded in the data-quality report.
+
+## Oracle SQL
+Run in order:
+1. `oracle/01_schema.sql` — create Date, Product, Region, Customer dimensions and Fact Sales.
+2. Load `data/clean/sales_clean.csv` into `STG_SALES` using `oracle/sales_staging.ctl`.
+3. `oracle/03_staging_and_load.sql` — populate dimensions and fact table.
+4. `oracle/02_views_and_analysis.sql` — KPI view, monthly trend, Top 10 products, regional and category analysis.
+
+Oracle execution has not been performed in this repository environment; run these scripts against your Oracle instance before claiming database validation.
+
+## Power BI
+- Import `data/clean/sales_clean.csv` (or connect to Oracle Fact Sales).
+- Follow `powerbi/REPORT_BUILD_GUIDE.md` to create the model, 5 KPI cards, monthly trend, regional chart, Top 10 products, category visual, 3+ slicers and drill-down.
+- Add measures from `powerbi/DAX_Measures.dax`.
+- Save the genuine Power BI Desktop report as `powerbi/Sales_Performance_Dashboard.pbix`.
+
+**PBIX status:** the repository currently contains the DAX measures and build guide, not the final binary PBIX. A real PBIX must be saved from Power BI Desktop; no placeholder file is passed off as a dashboard.
+
+## Acceptance checks from the brief
+- Top 10 products and monthly trend must match source calculations.
+- At least 5 KPI cards and 3 slicers.
+- CSV vs Oracle vs Power BI total sales variance <= 0.1%.
+- See `docs/DATA_RECONCILIATION_TEMPLATE.md` for the reconciliation record.
 
 ## Folder structure
 ```text
-Sales-Performance-Dashboard/
-├── app/                 # Streamlit dashboard
-├── data/                # Generated CSV files and SQLite database (not committed)
-├── docs/                # Synopsis, project report and validation checklist
-├── reports/             # Exported charts and KPI JSON (generated locally)
-├── sql/                 # Star schema and business queries
-├── src/                 # Data pipeline scripts
-├── tests/               # Automated tests
-├── .github/workflows/   # Automated CI checks
-├── requirements.txt
-└── README.md
+app/                 # legacy Streamlit demo (not the required Power BI deliverable)
+data/raw/            # Kaggle source CSV
+data/clean/          # generated cleaned CSV (not committed)
+docs/                # brief, KPI definitions, schema and validation docs
+oracle/              # Oracle DDL, staging, load and analysis SQL
+powerbi/             # DAX measures and PBIX build guide
+reports/             # generated quality report, insights and charts
+src/                 # Python cleaning and analysis pipeline
+tests/               # automated data-cleaning tests
 ```
 
-## Data note
-The dataset is synthetic and generated locally with a fixed random seed. It does not represent a real company or actual financial performance. Mention this clearly in any presentation or report.
-
-## Key business questions
-- How does revenue change month by month?
-- Which regions generate the most revenue?
-- Which product categories contribute most to revenue?
-- What are total orders, revenue, profit and average order value?
-
-## HCL brief deliverables
-- [KPI definitions and problem statement](docs/KPI_DEFINITIONS.md)
-- [Star schema](docs/STAR_SCHEMA.md)
-- [Oracle DDL and analysis](oracle/)
-- [Power BI DAX measures](powerbi/DAX_Measures.dax)
-- [Power BI report build guide](powerbi/REPORT_BUILD_GUIDE.md)
-- [Power BI handoff checklist](docs/POWER_BI_HANDOFF.md)
-- [Data reconciliation template](docs/DATA_RECONCILIATION_TEMPLATE.md)
-
-**Submission status:** the repository includes Oracle SQL and Power BI build assets, but the actual PBIX and a measured CSV/Oracle/Power BI reconciliation are still outstanding. The current generated data is synthetic demo data, not the Kaggle source dataset.
-
-## Submission documents
-- [Project Synopsis](docs/Synopsis.md)
-- [Project Report](docs/Project_Report.md)
-- [Validation and Submission Checklist](docs/VALIDATION_AND_SUBMISSION_CHECKLIST.md)
-
-## Automated checks
-GitHub Actions generates the dataset, runs the pipeline, executes the tests, and smoke-tests the Streamlit HTTP endpoint on each push and pull request. See the [Actions runs](../../actions).
-
 ## Repository
-This project is maintained in [shubhamabescse27/Sales-Performance-Dashboard](https://github.com/shubhamabescse27/Sales-Performance-Dashboard).
+https://github.com/shubhamabescse27/Sales-Performance-Dashboard
