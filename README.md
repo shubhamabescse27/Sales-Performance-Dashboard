@@ -31,6 +31,8 @@ Outputs:
 - `data/clean/sales_clean.csv`
 - `reports/data_quality_report.json`
 - `reports/insights_summary.json`
+- `reports/csv_validation.json` (local CSV-only checks)
+- `reports/monthly_sales.csv`, `reports/regional_sales.csv`, `reports/top10_products.csv` (cross-tool comparison exports)
 - `reports/charts/monthly_sales.png`
 - `reports/charts/regional_sales.png`
 - `reports/charts/top10_products.png`
@@ -46,18 +48,21 @@ Outputs:
 All row removals and totals are recorded in the data-quality report.
 
 ## Oracle SQL
-Run in order:
-1. `oracle/01_schema.sql` — create Date, Product, Region, Customer dimensions and Fact Sales.
-2. Load `data/clean/sales_clean.csv` into `STG_SALES` using `oracle/sales_staging.ctl`.
-3. `oracle/03_staging_and_load.sql` — populate dimensions and fact table.
-4. `oracle/02_views_and_analysis.sql` — KPI view, monthly trend, Top 10 products, regional and category analysis.
+Follow the exact run order in [oracle/00_RUN_ORDER.md](oracle/00_RUN_ORDER.md):
+1. `oracle/01_schema.sql` — create dimensions and fact table.
+2. `oracle/02_create_staging_table.sql` — create the staging table.
+3. Load `data/clean/sales_clean.csv` with `oracle/sales_staging.ctl` using SQL*Loader.
+4. `oracle/03_staging_and_load.sql` — populate dimensions and fact table.
+5. `oracle/04_views_and_analysis.sql` — KPI view, monthly trend, Top 10 products, regional and category analysis.
+6. `oracle/05_validation.sql` — output row counts and totals for reconciliation.
 
 Oracle execution has not been performed in this repository environment; run these scripts against your Oracle instance before claiming database validation.
 
 ## Power BI
 - Import `data/clean/sales_clean.csv` (or connect to Oracle Fact Sales).
-- Follow `powerbi/REPORT_BUILD_GUIDE.md` to create the model, 5 KPI cards, monthly trend, regional chart, Top 10 products, category visual, 3+ slicers and drill-down.
-- Add measures from `powerbi/DAX_Measures.dax`.
+- Follow [powerbi/POWER_BI_DESKTOP_STEPS.md](powerbi/POWER_BI_DESKTOP_STEPS.md) for the click-by-click build.
+- Create dimensions from `powerbi/Dimension_Tables.dax`, relationships, and measures from `powerbi/DAX_Measures.dax`.
+- Apply `powerbi/Sales_Dashboard_Theme.json` if desired.
 - Save the genuine Power BI Desktop report as `powerbi/Sales_Performance_Dashboard.pbix`.
 
 **PBIX status:** the repository currently contains the DAX measures and build guide, not the final binary PBIX. A real PBIX must be saved from Power BI Desktop; no placeholder file is passed off as a dashboard.
