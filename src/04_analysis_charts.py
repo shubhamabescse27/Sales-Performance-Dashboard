@@ -21,7 +21,7 @@ def main():
         plt.xticks(rotation=35,ha="right"); plt.tight_layout(); plt.savefig(OUT/name,dpi=160); plt.close()
     result={"total_sales":round(float(df.sales_amount.sum()),2),"total_profit":round(float(df.profit.sum()),2),
       "total_orders":int(df.order_id.nunique()),"units_sold":int(df.quantity.sum()),
-      "top_region":str(regional.index[0]),"top_product":str(df.groupby(["product_category","product_name"]).sales_amount.sum().idxmax()),
+      "top_region":str(regional.index[0]),"top_product": " - ".join(map(str, df.groupby(["product_category","product_name"]).sales_amount.sum().idxmax())),
       "best_month":str(monthly.idxmax())}
     (ROOT/"reports"/"insights_summary.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
     print(json.dumps(result,indent=2))
