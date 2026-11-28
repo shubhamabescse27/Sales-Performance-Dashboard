@@ -1,0 +1,19 @@
+LOAD DATA
+INFILE 'sales_clean.csv'
+INTO TABLE stg_sales
+APPEND
+FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
+TRAILING NULLCOLS
+(
+ order_id CHAR(50),
+ order_date_txt CHAR(40),
+ region CHAR(100),
+ category CHAR(100),
+ product CHAR(200),
+ quantity DECIMAL EXTERNAL,
+ unit_price DECIMAL EXTERNAL,
+ discount DECIMAL EXTERNAL,
+ revenue DECIMAL EXTERNAL,
+ cost DECIMAL EXTERNAL,
+ profit DECIMAL EXTERNAL
+)
