@@ -27,7 +27,7 @@ Open powerbi/DAX_Measures.dax, create each measure with Modeling → New measure
 - Top row: 5 Card visuals — Total Sales, Total Profit, Total Orders, Units Sold, Profit Margin %.
 - Center-left: Line chart — X-axis Dim Date[full_date] (or Year/Month hierarchy), Y-axis Total Sales.
 - Center-right: Clustered bar chart — Y-axis Dim Region[region_name], X-axis Total Sales.
-- Bottom-left: Bar chart — product name vs Total Sales. Visual filter → Top N → Top 10 by Total Sales → Apply filter.
+- Bottom-left: Bar chart — Dim Product[product_label] vs Total Sales. Visual filter → Top N → Top 10 by Total Sales → Apply filter.
 - Bottom-right: Donut or bar chart — category vs Total Sales.
 - Slicers: Dim Date[year_num], Dim Region[region_name], Dim Product[category].
 - Optional drill-down: date Year → Quarter → Month; product Category → Product Name.
