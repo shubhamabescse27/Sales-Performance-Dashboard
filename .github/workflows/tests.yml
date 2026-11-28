@@ -20,3 +20,14 @@ jobs:
         run: python src/02_clean_data.py && python src/04_analysis_charts.py
       - name: Run tests
         run: python -m pytest -q
+
+      - name: Upload generated project outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: sales-dashboard-generated-outputs
+          path: |
+            data/clean/sales_clean.csv
+            reports/data_quality_report.json
+            reports/insights_summary.json
+            reports/charts/*.png
+          if-no-files-found: error
