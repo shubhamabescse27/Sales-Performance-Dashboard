@@ -88,3 +88,16 @@ tests/               # automated data-cleaning tests
 
 ## Repository
 https://github.com/shubhamabescse27/Sales-Performance-Dashboard
+
+
+## Quick dashboard preview (browser-based)
+
+A supplementary interactive dashboard is available at [dashboard/index.html](dashboard/index.html). It is not a Power BI `.pbix` file; it is a browser-based preview for reviewing the cleaned sales data when Power BI Desktop is unavailable.
+
+### Run it
+1. Run `run_project.bat` to generate `data/clean/sales_clean.csv`.
+2. Open `dashboard/index.html` in a browser (or use VS Code Live Server).
+3. Choose `data/clean/sales_clean.csv) in the file picker.
+4. Use the Region, Category and Year filters. KPI cards, monthly trend, regional sales, top products and category profit update from the uploaded CSV.
+
+The dashboard uses Chart.js and Papa Parse from public CDNs, so an internet connection is needed when opening it. The actual Power BI deliverable remains a separate `.pbix` file and must be created and saved in Power BI Desktop.
