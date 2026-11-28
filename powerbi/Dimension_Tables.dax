@@ -22,13 +22,13 @@ Dim Region =
 DISTINCT(SELECTCOLUMNS('Fact Sales', "region_name", 'Fact Sales'[region]))
 
 Dim Customer =
-DISTINCT(SELECTCOLUMNS('Fact Sales',
-    "customer_id", 'Fact Sales'[customer_id],
-    "customer_name", 'Fact Sales'[customer_name],
-    "age", 'Fact Sales'[age],
-    "gender", 'Fact Sales'[gender],
-    "city", 'Fact Sales'[city]
-))
+SUMMARIZE('Fact Sales',
+    'Fact Sales'[customer_id],
+    "customer_name", MAX('Fact Sales'[customer_name]),
+    "age", MAX('Fact Sales'[age]),
+    "gender", MAX('Fact Sales'[gender]),
+    "city", MAX('Fact Sales'[city])
+)
 
 -- Create one-to-many relationships:
 -- Dim Date[date_key] -> Fact Sales[date_key]
