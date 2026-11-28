@@ -11,9 +11,14 @@ SELECT d.year_num,d.month_num,d.month_name,SUM(f.sales_amount) monthly_sales,
 FROM fact_sales f JOIN dim_date d ON d.date_key=f.date_key
 GROUP BY d.year_num,d.month_num,d.month_name;
 
+SELECT year_num,month_num,monthly_sales,
+ LAG(monthly_sales) OVER(ORDER BY year_num,month_num) previous_month_sales
+FROM vw_monthly_sales
+ORDER BY year_num,month_num;
+
 SELECT product_name,category,total_sales,sales_rank FROM (
  SELECT p.product_name,p.category,SUM(f.sales_amount) total_sales,
- DENSE_RANK() OVER(ORDER BY SUM(f.sales_amount) DESC) sales_rank
+ ROW_NUMBER() OVER(ORDER BY SUM(f.sales_amount) DESC,p.category,p.product_name) sales_rank
  FROM fact_sales f JOIN dim_product p ON p.product_key=f.product_key
  GROUP BY p.product_name,p.category
 ) WHERE sales_rank<=10 ORDER BY sales_rank;

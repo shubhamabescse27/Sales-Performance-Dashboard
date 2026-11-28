@@ -1,0 +1,329 @@
+{
+  "name": "Sales",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Fact Sales",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quantity",
+            "dataType": "int64",
+            "sourceColumn": "quantity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sales_amount",
+            "dataType": "decimal",
+            "sourceColumn": "sales_amount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "profit",
+            "dataType": "decimal",
+            "sourceColumn": "profit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "return_flag",
+            "dataType": "string",
+            "sourceColumn": "return_flag",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Encoded = Text.Combine({",
+                "        \"i44FAA==\"",
+                "    }),",
+                "    Rows = Json.Document(Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Source = Table.FromRows(Rows, {\"order_id\", \"date_key\", \"product_id\", \"region\", \"customer_id\", \"quantity\", \"sales_amount\", \"profit\", \"return_flag\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"date_key\", Int64.Type}, {\"quantity\", Int64.Type}, {\"sales_amount\", Currency.Type}, {\"profit\", Currency.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Sales",
+            "expression": "SUM('Fact Sales'[sales_amount])",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Total Profit",
+            "expression": "SUM('Fact Sales'[profit])",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Total Orders",
+            "expression": "DISTINCTCOUNT('Fact Sales'[order_id])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Fact Rows",
+            "expression": "COUNTROWS('Fact Sales')",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Units Sold",
+            "expression": "SUM('Fact Sales'[quantity])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Profit Margin %",
+            "expression": "DIVIDE([Total Profit], [Total Sales])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Average Order Value",
+            "expression": "DIVIDE([Total Sales], [Total Orders])",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          },
+          {
+            "name": "Return Rate %",
+            "expression": "DIVIDE(CALCULATE([Total Orders], 'Fact Sales'[return_flag] = \"Y\"), [Total Orders])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Top 10 Sales",
+            "expression": "VAR CurrentLabel = SELECTEDVALUE('Dim Product'[product_label])\nVAR Candidates =\n    FILTER(\n        ADDCOLUMNS(ALLSELECTED('Dim Product'[product_label]), \"CandidateSales\", [Total Sales]),\n        NOT ISBLANK([CandidateSales])\n    )\nVAR TopProducts = TOPN(10, Candidates, [CandidateSales], DESC, 'Dim Product'[product_label], ASC)\nRETURN IF(CONTAINS(TopProducts, 'Dim Product'[product_label], CurrentLabel), [Total Sales])",
+            "formatString": "#,0.00;(#,0.00);0.00"
+          }
+        ]
+      },
+      {
+        "name": "Dim Date",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "full_date",
+            "dataType": "dateTime",
+            "sourceColumn": "full_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd",
+            "dataCategory": "PaddedDateTableDates",
+            "isKey": true
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim Date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Encoded = Text.Combine({",
+                "        \"i44FAA==\"",
+                "    }),",
+                "    Rows = Json.Document(Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Source = Table.FromRows(Rows, {\"date_key\", \"full_date\", \"year\", \"month\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"date_key\", Int64.Type}, {\"full_date\", type date}, {\"year\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "Dim Product",
+        "columns": [
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product_label",
+            "dataType": "string",
+            "sourceColumn": "product_label",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim Product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Encoded = Text.Combine({",
+                "        \"i44FAA==\"",
+                "    }),",
+                "    Rows = Json.Document(Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Source = Table.FromRows(Rows, {\"product_id\", \"product_name\", \"category\", \"product_label\"}),",
+                "    Typed = Source",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim Region",
+        "columns": [
+          {
+            "name": "region_name",
+            "dataType": "string",
+            "sourceColumn": "region_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim Region",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Encoded = Text.Combine({",
+                "        \"i44FAA==\"",
+                "    }),",
+                "    Rows = Json.Document(Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Source = Table.FromRows(Rows, {\"region_name\"}),",
+                "    Typed = Source",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim Customer",
+        "columns": [
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim Customer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Encoded = Text.Combine({",
+                "        \"i44FAA==\"",
+                "    }),",
+                "    Rows = Json.Document(Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Source = Table.FromRows(Rows, {\"customer_id\"}),",
+                "    Typed = Source",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Sales_date_key",
+        "fromTable": "Fact Sales",
+        "fromColumn": "date_key",
+        "toTable": "Dim Date",
+        "toColumn": "date_key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Sales_product_id",
+        "fromTable": "Fact Sales",
+        "fromColumn": "product_id",
+        "toTable": "Dim Product",
+        "toColumn": "product_id",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Sales_region",
+        "fromTable": "Fact Sales",
+        "fromColumn": "region",
+        "toTable": "Dim Region",
+        "toColumn": "region_name",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Sales_customer_id",
+        "fromTable": "Fact Sales",
+        "fromColumn": "customer_id",
+        "toTable": "Dim Customer",
+        "toColumn": "customer_id",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Sales Performance Dashboard",
+  "dataColors": [
+    "#2563EB",
+    "#0F766E",
+    "#F59E0B",
+    "#7C3AED",
+    "#DC2626",
+    "#0891B2",
+    "#65A30D",
+    "#9333EA"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#2563EB",
+  "good": "#15803D",
+  "neutral": "#64748B",
+  "bad": "#DC2626"
+}

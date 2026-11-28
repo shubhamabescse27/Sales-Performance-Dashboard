@@ -10,9 +10,10 @@ Prerequisites: Oracle Database access and SQL*Loader (sqlldr) installed. Run com
    Replace the connection placeholder with your Oracle connection. Do not commit credentials.
 5. Execute oracle/03_staging_and_load.sql to populate dimensions and fact table.
 6. Execute oracle/04_views_and_analysis.sql to create KPI/monthly views and run analytical queries.
-7. Execute oracle/05_validation.sql and compare output with reports/csv_validation.json.
+7. Run `oracle/05_validation.sql` and `oracle/06_export_checks.sql` in SQL*Plus. The latter saves comparison CSVs. After staging has been loaded, `@oracle/07_run_after_staging.sql` runs steps 5–7 together.
+8. From the project root, run `python src/07_reconcile.py`. See `reports/reconciliation.json`.
 
 Notes:
 - sales_staging.ctl uses the cleaned CSV column order and skips its header.
 - For a full reload, use a fresh schema or clear staging/fact/dimension tables in dependency order.
-- SQL scripts are prepared but have not been executed against an Oracle instance in this environment. Record actual row counts and totals before claiming Oracle validation.
+- This project revision was tested with Oracle Database 23ai Free. The reference result is 4,066 fact rows and 231,163,547.02 total sales.

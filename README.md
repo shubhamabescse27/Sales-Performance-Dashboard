@@ -24,6 +24,10 @@ pip install -r requirements.txt
 python src/01_generate_data.py
 python src/02_clean_data.py
 python src/04_analysis_charts.py
+python src/05_validate_outputs.py
+python src/03_load_sql.py
+python src/06_build_powerbi.py
+python src/07_reconcile.py
 python -m pytest -q
 ```
 
@@ -56,16 +60,17 @@ Follow the exact run order in [oracle/00_RUN_ORDER.md](oracle/00_RUN_ORDER.md):
 5. `oracle/04_views_and_analysis.sql` — KPI view, monthly trend, Top 10 products, regional and category analysis.
 6. `oracle/05_validation.sql` — output row counts and totals for reconciliation.
 
-Oracle execution has not been performed in this repository environment; run these scripts against your Oracle instance before claiming database validation.
+Oracle 23ai Free loaded all 4,066 accepted rows. Sales, monthly values and Top 10 products matched the cleaned CSV. See [the reconciliation report](reports/reconciliation.json).
 
 ## Power BI
-- Import `data/clean/sales_clean.csv` (or connect to Oracle Fact Sales).
-- Follow [powerbi/POWER_BI_DESKTOP_STEPS.md](powerbi/POWER_BI_DESKTOP_STEPS.md) for the click-by-click build.
-- Create dimensions from `powerbi/Dimension_Tables.dax`, relationships, and measures from `powerbi/DAX_Measures.dax`.
-- Apply `powerbi/Sales_Dashboard_Theme.json` if desired.
-- Save the genuine Power BI Desktop report as `powerbi/Sales_Performance_Dashboard.pbix`.
 
-**PBIX status:** the repository currently contains the DAX measures and build guide, not the final binary PBIX. A real PBIX must be saved from Power BI Desktop; no placeholder file is passed off as a dashboard.
+1. Run `run_project.bat` or run `python src/06_build_powerbi.py` after cleaning. The Python script embeds the prepared tables into the Power BI project and builds the report layout.
+2. Open `powerbi/Sales.pbip` from Power BI Desktop. Click **Refresh**. The model uses the locally built data and needs no CSV path updates.
+3. Check the five KPI cards, Region/Category/Year slicers, regional sales, monthly trend and Top 10 product table. Select the trend visual and use its drill controls to go from month to day.
+4. Choose **File → Save as**, select **Power BI Desktop file (.pbix)** and save as `Sales_Performance_Dashboard.pbix`.
+5. Run [the DAX reconciliation query](powerbi/Reconciliation.dax) with filters cleared. Save its grid, with headers, as `reports/powerbi_validation.csv` in CSV or tab-delimited format. Run `python src/07_reconcile.py` to compare the totals, monthly values and Top 10 with the accepted CSV records.
+
+The distributed model is an empty template until step 1 rebuilds it. See [submission status](docs/SUBMISSION_STATUS.md) for the verification completed on this copy.
 
 ## Acceptance checks from the brief
 - Top 10 products and monthly trend must match source calculations.
@@ -101,3 +106,11 @@ A supplementary interactive dashboard is available at [dashboard/index.html](das
 4. Use the Region, Category and Year filters. KPI cards, monthly trend, regional sales, top products and category profit update from the uploaded CSV.
 
 The dashboard uses Chart.js and Papa Parse from public CDNs, so an internet connection is needed when opening it. The actual Power BI deliverable remains a separate `.pbix` file and must be created and saved in Power BI Desktop.
+
+## Demo video
+
+[Watch the narrated browser-dashboard walkthrough](demo/Sales_Performance_Demo.mp4). It shows the region slicer, combined filters, and the accepted-source reconciliation.
+
+## Attribution
+
+Original project by [shubhamabescse27](https://github.com/shubhamabescse27/Sales-Performance-Dashboard). This revision adds Power BI project files, the reconciliation workflow, and validation and demo evidence.
