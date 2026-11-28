@@ -1,42 +1,32 @@
-# Validation and Submission Checklist
+# Validation and submission checklist
 
-This file separates completed technical checks from any requirement that still needs exact source material or manual review.
+## Python
+- [ ] Download source CSV to data/raw/retail_sales_dataset.csv.
+- [ ] Run python src/01_generate_data.py.
+- [ ] Run python src/02_clean_data.py.
+- [ ] Inspect reports/data_quality_report.json.
+- [ ] Run python src/04_analysis_charts.py.
+- [ ] Run python -m pytest -q.
 
-## Verified project workflow
+## Oracle
+- [ ] Execute oracle/01_schema.sql.
+- [ ] Create staging table and load data/clean/sales_clean.csv with oracle/sales_staging.ctl.
+- [ ] Execute oracle/03_staging_and_load.sql.
+- [ ] Execute oracle/02_views_and_analysis.sql and oracle/04_validation.sql.
+- [ ] Record Oracle row count and total sales.
 
-| Step | Status | Evidence |
-|---|---|---|
-| Generate sample sales data | Passed | CI generated the raw dataset |
-| Clean and validate data | Passed | Earlier pipeline run produced 1,197 cleaned records from 1,200 raw records |
-| Load data into SQLite | Passed | CI generated the SQLite database |
-| Calculate KPIs and export charts | Passed | Pipeline step completed in CI |
-| Expanded data-quality tests | Passed | GitHub Actions test step completed successfully |
-| Streamlit dashboard startup | Passed | CI launched Streamlit and received a successful HTTP response |
-| Project synopsis | Added | `docs/Synopsis.md` |
-| Project report | Present in Markdown | `docs/Project_Report.md` |
-| GitHub Actions automation | Passed | Full pipeline, tests, and dashboard smoke test succeeded |
+## Power BI
+- [ ] Import cleaned CSV or connect to Oracle.
+- [ ] Create dimension tables and relationships.
+- [ ] Add measures from DAX_Measures.dax.
+- [ ] Build five KPI cards, monthly trend, regional chart, Top 10 products and category visual.
+- [ ] Add at least three slicers and drill-down.
+- [ ] Save powerbi/Sales_Performance_Dashboard.pbix.
 
-## Important data note
-
-The dataset is synthetic. It demonstrates the pipeline and dashboard workflow; it is not actual HCL or customer sales data.
-
-## Remaining submission requirement
-
-- [ ] Exact HCL P1–P20 Excel prompt responses and evidence. The exact prompt workbook/screenshots are not present in the accessible files, so their wording cannot be safely reconstructed or claimed complete.
-- [ ] If HCL requires a specific synopsis/report template, compare the Markdown documents with that official template before final submission.
-- [ ] Optional manual visual review of dashboard layout in a browser. Automated startup and HTTP smoke test passed; this does not verify every visual detail.
-
-## Re-run locally
-
-From the repository root:
-
-```bash
-python src/01_generate_data.py
-python src/02_clean_data.py
-python src/03_load_sql.py
-python src/04_analysis_charts.py
-python -m pytest -q
-streamlit run app/streamlit_app.py
-```
-
-The GitHub Actions workflow performs pipeline generation, automated tests, and a Streamlit HTTP smoke test on every push and pull request.
+## Acceptance and submission
+- [ ] Compare CSV, Oracle and Power BI row counts.
+- [ ] Confirm total sales variance is <=0.1%.
+- [ ] Verify monthly trend and Top 10 products across systems.
+- [ ] Fill docs/DATA_RECONCILIATION_TEMPLATE.md with actual measured values.
+- [ ] Record demo video using docs/DEMO_VIDEO_SCRIPT.md.
+- [ ] Do not mark unexecuted Oracle/Power BI checks as passed.
