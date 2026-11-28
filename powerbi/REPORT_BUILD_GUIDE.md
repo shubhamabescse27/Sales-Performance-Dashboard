@@ -7,7 +7,7 @@ Import `data/clean/sales_clean.csv` into Power BI Desktop as **Fact Sales**. Alt
 - Dim Product[product_id] 1 → * Fact Sales[product_id]
 - Dim Region[region_name] 1 → * Fact Sales[region]
 - Dim Customer[customer_id] 1 → * Fact Sales[customer_id]
-Use single-direction filtering from dimensions to Fact Sales. Mark Dim Date[full_date] as the date table.
+Use the calculated table definitions in [Dimension_Tables.dax](Dimension_Tables.dax), then create the listed one-to-many, single-direction relationships from dimensions to Fact Sales. Mark Dim Date[Date] as the date table.
 
 ## Required report page
 1. Five KPI cards: Total Sales, Total Profit, Total Orders, Units Sold, Profit Margin %.
