@@ -2,6 +2,7 @@
 Dim Date =
 ADDCOLUMNS(
     CALENDAR(MIN('Fact Sales'[order_date]), MAX('Fact Sales'[order_date])),
+    "full_date", [Date],
     "date_key", VALUE(FORMAT([Date], "yyyymmdd")),
     "year_num", YEAR([Date]),
     "quarter_num", QUARTER([Date]),
