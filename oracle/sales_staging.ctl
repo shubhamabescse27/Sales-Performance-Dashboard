@@ -1,3 +1,4 @@
+OPTIONS (SKIP=1)
 LOAD DATA
 INFILE 'sales_clean.csv'
 INTO TABLE stg_sales
