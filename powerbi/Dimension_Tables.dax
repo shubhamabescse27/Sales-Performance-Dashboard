@@ -14,7 +14,8 @@ Dim Product =
 DISTINCT(SELECTCOLUMNS('Fact Sales',
     "product_id", 'Fact Sales'[product_id],
     "product_name", 'Fact Sales'[product_name],
-    "category", 'Fact Sales'[product_category]
+    "category", 'Fact Sales'[product_category],
+    "product_label", 'Fact Sales'[product_category] & " - " & 'Fact Sales'[product_name]
 ))
 
 Dim Region =
