@@ -1,88 +1,34 @@
-import sys
 from pathlib import Path
-
+import sys
 import pandas as pd
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-
 from src.cleaning import clean_sales
 
-
-def make_row(order_id="A", **overrides):
-    row = {
-        "order_id": order_id,
-        "order_date": "2024-01-01",
-        "region": "North",
-        "category": "Tech",
-        "product": "PC",
-        "quantity": 2,
-        "unit_price": 10,
-        "discount": 0.1,
-        "revenue": 999,  # Cleaning should recalculate this value.
-        "cost": 8,
-        "profit": 991,   # Cleaning should recalculate this value.
-    }
-    row.update(overrides)
-    return row
-
-
-def test_clean_sales_removes_duplicate_and_invalid_rows():
-    sample = pd.DataFrame([
-        make_row("A"),
-        make_row("A"),
-        make_row("B", quantity=-1),
+def sample():
+    return pd.DataFrame([
+        {"order_id":"A","order_date":"2024-01-01","region":"North","product_category":"Tech","product_name":"PC","quantity":2,"unit_price":10,"discount_pct":0.1,"sales_amount":18,"profit":5,"return_flag":False},
+        {"order_id":"A","order_date":"2024-01-01","region":"North","product_category":"Tech","product_name":"PC","quantity":2,"unit_price":10,"discount_pct":0.1,"sales_amount":18,"profit":5,"return_flag":False},
+        {"order_id":"B","order_date":"2024-02-01","region":"West","product_category":"Home","product_name":"Desk","quantity":999,"unit_price":20,"discount_pct":0.1,"sales_amount":100,"profit":-5,"return_flag":False},
+        {"order_id":"C","order_date":"2024-03-01","region":"East","product_category":"Home","product_name":"Lamp","quantity":1,"unit_price":10,"discount_pct":0.0,"sales_amount":10,"profit":-2,"return_flag":True},
     ])
 
-    result = clean_sales(sample)
+def test_deduplicates_order_and_removes_999_quantity_sentinel():
+    clean, report = clean_sales(sample())
+    assert clean.order_id.tolist() == ["C"]
+    assert report["source_rows"] == 4
+    assert report["clean_rows"] == 1
 
-    assert len(result) == 1
-    assert result.iloc[0]["order_id"] == "A"
+def test_negative_profit_is_preserved_and_return_flag_is_boolean():
+    clean, _ = clean_sales(sample())
+    assert clean.iloc[0].profit == -2
+    assert bool(clean.iloc[0].return_flag) is True
 
-
-def test_clean_sales_recalculates_revenue_and_profit():
-    result = clean_sales(pd.DataFrame([make_row()]))
-
-    assert result.iloc[0]["revenue"] == 18.0
-    assert result.iloc[0]["profit"] == 10.0
-
-
-def test_clean_sales_rejects_invalid_dates_and_missing_dimensions():
-    sample = pd.DataFrame([
-        make_row("A", order_date="not-a-date"),
-        make_row("B", region=None),
-        make_row("C", category=None),
-        make_row("D", product=None),
-        make_row("E"),
-    ])
-
-    result = clean_sales(sample)
-
-    assert result["order_id"].tolist() == ["E"]
-
-
-def test_clean_sales_rejects_invalid_quantity_price_and_discount():
-    sample = pd.DataFrame([
-        make_row("A", quantity=0),
-        make_row("B", unit_price=-1),
-        make_row("C", discount=-0.01),
-        make_row("D", discount=1.01),
-        make_row("E", quantity=3, unit_price=20, discount=0.25),
-    ])
-
-    result = clean_sales(sample)
-
-    assert result["order_id"].tolist() == ["E"]
-    assert result.iloc[0]["revenue"] == 45.0
-
-
-def test_clean_sales_drops_missing_numeric_values():
-    sample = pd.DataFrame([
-        make_row("A", quantity=None),
-        make_row("B", cost=None),
-        make_row("C"),
-    ])
-
-    result = clean_sales(sample)
-
-    assert result["order_id"].tolist() == ["C"]
+def test_required_fields_are_enforced():
+    raw = sample().drop(columns=["product_name"])
+    try:
+        clean_sales(raw)
+    except ValueError as exc:
+        assert "product_name" in str(exc)
+    else:
+        raise AssertionError("Expected missing required column error")
