@@ -1,5 +1,5 @@
 Total Sales = SUM('Fact Sales'[sales_amount])
-Total Profit = SUM('Fact Sales'[profit_amount])
+Total Profit = SUM('Fact Sales'[profit])
 Total Orders = DISTINCTCOUNT('Fact Sales'[order_id])
 Units Sold = SUM('Fact Sales'[quantity])
 Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
