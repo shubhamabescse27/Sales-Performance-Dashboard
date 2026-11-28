@@ -11,6 +11,8 @@ def main():
     if not CSV.exists():
         raise FileNotFoundError("Clean data not found. Run: python src/02_clean_data.py")
     df = pd.read_csv(CSV, parse_dates=["order_date"])
+    df = df.rename(columns={"product_category": "category", "product_name": "product",
+                            "discount_pct": "discount", "sales_amount": "revenue"})
     DB.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(DB) as con:
         con.executescript(SCHEMA.read_text(encoding="utf-8"))
@@ -22,7 +24,7 @@ def main():
         df = df.merge(categories, left_on="category", right_on="category_name")
         regions[["region_id", "region_name"]].to_sql("dim_region", con, if_exists="append", index=False)
         categories[["category_id", "category_name"]].to_sql("dim_category", con, if_exists="append", index=False)
-        fact = df[["order_id", "order_date", "product", "quantity", "unit_price", "discount", "revenue", "cost", "profit", "region_id", "category_id"]].copy()
+        fact = df[["order_id", "order_date", "product", "quantity", "unit_price", "discount", "revenue", "profit", "region_id", "category_id"]].copy()
         fact["order_date"] = fact["order_date"].astype(str)
         fact.to_sql("fact_sales", con, if_exists="append", index=False)
     print(f"SQLite star schema loaded: {DB}")

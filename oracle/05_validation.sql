@@ -12,7 +12,7 @@ GROUP BY d.year_num,d.month_num ORDER BY d.year_num,d.month_num;
 
 SELECT * FROM (
  SELECT p.product_name,p.category,ROUND(SUM(f.sales_amount),2) total_sales,
-        DENSE_RANK() OVER(ORDER BY SUM(f.sales_amount) DESC) sales_rank
+        ROW_NUMBER() OVER(ORDER BY SUM(f.sales_amount) DESC,p.category,p.product_name) sales_rank
  FROM fact_sales f JOIN dim_product p ON p.product_key=f.product_key
  GROUP BY p.product_name,p.category
 ) WHERE sales_rank<=10 ORDER BY sales_rank;

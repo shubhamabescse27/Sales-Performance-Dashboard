@@ -47,8 +47,14 @@ Total Sales, Total Profit, Total Orders, Units Sold, Profit Margin %, Average Or
 ## 8. Power BI Report Specification
 The required report contains five KPI cards, monthly sales line chart, regional sales chart, Top 10 products chart, category visual, at least three slicers and drill-down hierarchies. DAX measures and dimension-table definitions are in `powerbi/`.
 
-## 9. Validation and Current Limitations
-GitHub Actions successfully ran the Python cleaning, chart generation, CSV validation and automated tests. The measured cleaned baseline is 4,066 rows/orders, total sales 231,163,547.02, total profit 42,763,505.14 and 22,373 units. All eight CSV-only validation checks passed; see DATA_RECONCILIATION_TEMPLATE.md. Oracle SQL has not yet been executed against an Oracle instance, and the final Power BI PBIX has not yet been saved from Power BI Desktop. CSV/Oracle/Power BI reconciliation remains pending until those two systems are run and measured. Do not claim the <=0.1% criterion has passed until the reconciliation table contains actual values.
+## 9. Verification
+
+Python retained 4,066 of 4,310 records after applying the cleaning rules. Its total sales were 231,163,547.02, profit was 42,763,505.14, and units sold were 22,373. The independently summed original sales amounts for the accepted orders equal the cleaned CSV total.
+
+Oracle 23ai Free loaded all 4,066 accepted rows via SQL*Loader. Oracle sales differed from the accepted source by 0.00%. The monthly trend and Top 10 products matched to the cent. The browser dashboard's KPI totals and chart values were checked with full and filtered data.
+
+The Power BI project is included. Power BI Desktop refresh, validation and the final PBIX export are pending. Overall CSV/Oracle/Power BI acceptance remains pending. See `reports/reconciliation.json` for the comparison.
 
 ## 10. Conclusion
-The repository provides the reproducible Python pipeline, Oracle schema/load/analysis assets, Power BI model and measure definitions, and documentation required to complete the dashboard. The final PBIX, Oracle execution evidence and measured cross-system reconciliation are the remaining submission steps.
+
+South led regional sales. Electronics / Laptop was the highest-selling product and August 2024 had the highest monthly sales across the included orders. The accompanying demo shows how filtering changes these views.

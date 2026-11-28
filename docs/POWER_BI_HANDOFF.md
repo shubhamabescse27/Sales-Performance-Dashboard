@@ -1,19 +1,8 @@
-# Power BI handoff checklist
+# Power BI handoff
 
-The repository currently contains the Power BI measures and report build specification. The actual PBIX binary must be authored and saved in Power BI Desktop; this repository update does not fabricate a PBIX.
-
-- [ ] Import the cleaned source CSV (not synthetic sample when the required Kaggle file is available).
-- [ ] Build the star schema and relationships.
-- [ ] Add the DAX measures from powerbi/DAX_Measures.dax.
-- [ ] Add five KPI cards.
-- [ ] Add monthly sales trend.
-- [ ] Add regional sales chart.
-- [ ] Add Top 10 products chart.
-- [ ] Add category chart.
-- [ ] Add Year/Month, Region and Category slicers.
-- [ ] Verify region slicer filters every visual.
-- [ ] Reconcile row count and sales total against CSV and Oracle (<=0.1% variance).
-- [ ] Save as powerbi/Sales_Performance_Dashboard.pbix.
-- [ ] Commit PBIX and screenshots to GitHub.
-
-Do not mark the project submission-ready until this checklist and docs/DATA_RECONCILIATION_TEMPLATE.md are completed with evidence.
+1. Double-click `run_project.bat` to populate the local Power BI model from the accepted orders.
+2. Open `powerbi/Sales.pbip` in Power BI Desktop and refresh. Confirm 4,066 rows and 231,163,547.02 sales.
+3. Confirm five KPI cards. Try Region, Category and Year separately and together. Select the trend and drill from month to day.
+4. Save as `Sales_Performance_Dashboard.pbix`.
+5. With slicers cleared, run `powerbi/Reconciliation.dax` in DAX Query View. Save the result with its headers as `reports/powerbi_validation.csv`.
+6. Run `python src/07_reconcile.py` and check the status in `reports/reconciliation.json`.
