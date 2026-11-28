@@ -14,12 +14,12 @@ INSERT INTO dim_date(date_key,full_date,year_num,quarter_num,month_num,month_nam
 SELECT DISTINCT s.date_key,TO_DATE(s.order_date_txt,'YYYY-MM-DD'),s.year,
  TO_NUMBER(TO_CHAR(TO_DATE(s.order_date_txt,'YYYY-MM-DD'),'Q')),s.month_num,s.month_name
 FROM stg_sales s WHERE NOT EXISTS(SELECT 1 FROM dim_date d WHERE d.date_key=s.date_key);
-MERGE INTO dim_product p USING (SELECT DISTINCT product_id,product_name,product_category FROM stg_sales) s
+MERGE INTO dim_product p USING (SELECT product_id,MAX(product_name) product_name,MAX(product_category) product_category FROM stg_sales GROUP BY product_id) s
 ON(p.product_id=s.product_id)
 WHEN NOT MATCHED THEN INSERT(product_id,product_name,category) VALUES(s.product_id,s.product_name,s.product_category);
 MERGE INTO dim_region r USING(SELECT DISTINCT region FROM stg_sales) s ON(r.region_name=s.region)
 WHEN NOT MATCHED THEN INSERT(region_name) VALUES(s.region);
-MERGE INTO dim_customer c USING(SELECT DISTINCT customer_id,customer_name,age,gender,city FROM stg_sales) s
+MERGE INTO dim_customer c USING(SELECT customer_id,MAX(customer_name) customer_name,MAX(age) age,MAX(gender) gender,MAX(city) city FROM stg_sales GROUP BY customer_id) s
 ON(c.customer_id=s.customer_id)
 WHEN NOT MATCHED THEN INSERT(customer_id,customer_name,age,gender,city)
 VALUES(s.customer_id,s.customer_name,s.age,s.gender,s.city);
