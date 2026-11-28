@@ -66,11 +66,11 @@ Oracle execution has not been performed in this repository environment; run thes
 ## Folder structure
 ```text
 app/                 # legacy Streamlit demo (not the required Power BI deliverable)
-data/raw/            # Kaggle source CSV
+data/raw/            # local Kaggle source CSV (download separately)
 data/clean/          # generated cleaned CSV (not committed)
-docs/                # brief, KPI definitions, schema and validation docs
+docs/                # source dictionary, report, synopsis, schema, checklist and demo script
 oracle/              # Oracle DDL, staging, load and analysis SQL
-powerbi/             # DAX measures and PBIX build guide
+powerbi/             # DAX measures, dimensions and PBIX build guide
 reports/             # generated quality report, insights and charts
 src/                 # Python cleaning and analysis pipeline
 tests/               # automated data-cleaning tests
