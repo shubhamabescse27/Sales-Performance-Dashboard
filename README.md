@@ -5,6 +5,9 @@ An end-to-end retail analytics project built to match **Project No. 1** in the s
 ## Data source
 The project uses the Kaggle Retail Sales Dataset (4,310 source rows, 21 columns), mirrored at [Nabamit/Retail_sales_Dataset_kaggle](https://github.com/Nabamit/Retail_sales_Dataset_kaggle). The source describes the data as synthetic practice data; it is not real HCL/company data. See [data source and cleaning decisions](docs/DATA_SOURCE_AND_DICTIONARY.md).
 
+## Get the source data
+Download the CSV from the [Kaggle Retail Sales Dataset](https://www.kaggle.com/datasets/satyakidas07/retail-sales-dataset) and place it at `data/raw/retail_sales_dataset.csv`. The source CSV is not committed because its redistribution licence is not confirmed. GitHub Actions uses a public mirror to run its pipeline.
+
 ## Run the Python pipeline
 Requirements: Python 3.10+.
 
