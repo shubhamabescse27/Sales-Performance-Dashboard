@@ -22,6 +22,8 @@ jobs:
         run: python src/01_generate_data.py
       - name: Clean and analyse
         run: python src/02_clean_data.py && python src/04_analysis_charts.py
+      - name: Validate CSV outputs and export comparison tables
+        run: python src/05_validate_outputs.py
       - name: Run tests
         run: python -m pytest -q
 
@@ -33,5 +35,9 @@ jobs:
             data/clean/sales_clean.csv
             reports/data_quality_report.json
             reports/insights_summary.json
+            reports/csv_validation.json
+            reports/monthly_sales.csv
+            reports/regional_sales.csv
+            reports/top10_products.csv
             reports/charts/*.png
           if-no-files-found: error
