@@ -54,7 +54,7 @@ def clean_sales(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     if "return_flag" in df.columns:
         df["return_flag"] = df["return_flag"].astype("string").str.lower().map(
             {"true": True, "false": False, "1": True, "0": False}
-        ).fillna(False).astype(bool)
+        ).fillna(False).map({True: "Y", False: "N"})
 
     df["order_id"] = df["order_id"].astype(str).str.strip()
     df["product_id"] = df["product_category"] + "|" + df["product_name"]
