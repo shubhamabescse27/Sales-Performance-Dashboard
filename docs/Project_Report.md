@@ -48,7 +48,7 @@ Total Sales, Total Profit, Total Orders, Units Sold, Profit Margin %, Average Or
 The required report contains five KPI cards, monthly sales line chart, regional sales chart, Top 10 products chart, category visual, at least three slicers and drill-down hierarchies. DAX measures and dimension-table definitions are in `powerbi/`.
 
 ## 9. Validation and Current Limitations
-The Python tests are automated through GitHub Actions. Oracle SQL has not yet been executed against an Oracle instance, and the final Power BI PBIX has not yet been saved from Power BI Desktop. CSV/Oracle/Power BI reconciliation must remain pending until those two systems are refreshed and measured. Do not claim the <=0.1% criterion has passed until the reconciliation table contains actual values.
+GitHub Actions successfully ran the Python cleaning, chart generation, CSV validation and automated tests. The measured cleaned baseline is 4,066 rows/orders, total sales 231,163,547.02, total profit 42,763,505.14 and 22,373 units. All eight CSV-only validation checks passed; see DATA_RECONCILIATION_TEMPLATE.md. Oracle SQL has not yet been executed against an Oracle instance, and the final Power BI PBIX has not yet been saved from Power BI Desktop. CSV/Oracle/Power BI reconciliation remains pending until those two systems are run and measured. Do not claim the <=0.1% criterion has passed until the reconciliation table contains actual values.
 
 ## 10. Conclusion
 The repository provides the reproducible Python pipeline, Oracle schema/load/analysis assets, Power BI model and measure definitions, and documentation required to complete the dashboard. The final PBIX, Oracle execution evidence and measured cross-system reconciliation are the remaining submission steps.
